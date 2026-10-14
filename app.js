@@ -209,7 +209,6 @@
             var result = calculator.calculateOccupation(start, tileCount);
             renderResult(result, Boolean(event));
             try {
-                window.localStorage.setItem("occupationStart", startInput.value);
                 window.localStorage.setItem("occupationTiles", tileInput.value);
             } catch (storageError) {
                 // 保存できない環境でも計算自体は継続します。
@@ -500,7 +499,10 @@
     });
 
     form.addEventListener("submit", calculate);
-    nowButton.addEventListener("click", setNow);
+    nowButton.addEventListener("click", function () {
+        setNow();
+        calculate();
+    });
     copyButton.addEventListener("click", copyResult);
     addCoordinateButton.addEventListener("click", function () {
         addCoordinatesFromText(coordinateInput.value);
@@ -524,24 +526,17 @@
         }
     });
 
-    var savedStart = null;
     var savedTiles = null;
     var savedRoute = null;
 
     try {
-        savedStart = window.localStorage.getItem("occupationStart");
         savedTiles = window.localStorage.getItem("occupationTiles");
         savedRoute = window.localStorage.getItem("occupationRoutePoints");
     } catch (storageError) {
         // 保存領域を利用できない環境では既定値を使います。
     }
 
-    if (savedStart) {
-        startInput.value = savedStart;
-        syncStartDisplay();
-    } else {
-        setNow();
-    }
+    setNow();
 
     if (savedTiles) {
         tileInput.value = savedTiles;

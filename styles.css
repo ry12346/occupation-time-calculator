@@ -179,8 +179,8 @@ input:focus {
 }
 
 /*
-   日時の見た目は通常のテキストで描画し、ネイティブの datetime-local は
-   枠全体に透明で重ねます。Safari 固有の内部レイアウトに見た目を依存させません。
+   通常はネイティブの日時欄を表示し、PCで文字入力・カレンダー操作を可能にします。
+   タッチ端末だけ、Safari向けの表示用テキストと透明な入力欄を使います。
 */
 .datetime-input-shell {
     position: relative;
@@ -210,7 +210,7 @@ input:focus {
 .datetime-display {
     position: absolute;
     inset: 0;
-    display: grid;
+    display: none;
     place-items: center;
     width: 100%;
     height: 100%;
@@ -244,11 +244,24 @@ input:focus {
     margin: 0;
     border: 0;
     border-radius: 14px;
-    padding: 0;
-    opacity: 0;
+    padding: 0 16px;
+    opacity: 1;
+    color-scheme: dark;
     background: transparent;
     box-shadow: none;
-    cursor: pointer;
+    cursor: text;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .datetime-display {
+        display: grid;
+    }
+
+    .datetime-input-shell input[type="datetime-local"] {
+        padding: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
 }
 
 .datetime-input-shell input[type="datetime-local"]:hover,
