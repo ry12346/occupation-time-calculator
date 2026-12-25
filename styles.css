@@ -917,3 +917,19 @@ footer p {
         text-align: left;
     }
 }
+
+/* 真戦データ帳に戻るリンク */
+.databook-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 14px;
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.databook-link:hover {
+    text-decoration: underline;
+}
